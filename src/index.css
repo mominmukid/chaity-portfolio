@@ -1,0 +1,184 @@
+:root {
+  --bg-cream: #f5f3ee;
+  --bg-cream-alt: #efece4;
+  --bg-white: #ffffff;
+  --bg-dark: #1d1815;
+  --bg-dark-elevated: #28211d;
+  --bg-dark-pill: #2c2521;
+  --accent-amber: #f9a818;
+  --accent-amber-hover: #e5960c;
+  --text-dark: #1d1815;
+  --text-body: #554e49;
+  --text-muted: #7a726b;
+  --text-on-dark: #f7f4ee;
+  --text-on-dark-muted: #b8b0a8;
+  --border-light: #e4dfd5;
+  --border-dark: #362e29;
+  --shadow-soft: 0 18px 45px rgba(29, 24, 21, 0.08);
+  --shadow-card: 0 10px 30px rgba(29, 24, 21, 0.05);
+}
+
+[data-theme='dark'] {
+  --bg-cream: #151210;
+  --bg-cream-alt: #1c1815;
+  --bg-white: #231e1a;
+  --bg-dark: #0e0c0a;
+  --bg-dark-elevated: #1e1916;
+  --bg-dark-pill: #2a231f;
+  --text-dark: #f7f4ee;
+  --text-body: #cfc8c0;
+  --text-muted: #9e958d;
+  --border-light: #2f2824;
+  --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.signature-font {
+  font-family: 'Caveat', cursive;
+}
+
+/* Marquee Animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Slow spin for Hire Me scalloped seal */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: slow-spin 18s linear infinite;
+}
+
+/* Subtle float */
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.float-gentle {
+  animation: float-gentle 5s ease-in-out infinite;
+}
+
+/* Chamfered / notched service cards matching the editorial screenshot */
+.service-notch-card {
+  clip-path: polygon(
+    18px 0%,
+    calc(100% - 14px) 0%,
+    100% 14px,
+    100% 100%,
+    22px 100%,
+    0% calc(100% - 22px),
+    0% 18px
+  );
+}
+
+/* Dual pill action button wrapper */
+.dual-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1.5px solid var(--text-dark);
+  background: var(--bg-white);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dual-pill-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.dual-pill-btn.on-dark {
+  background: var(--bg-dark-elevated);
+  border-color: var(--accent-amber);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7bfb4;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-amber);
+}
